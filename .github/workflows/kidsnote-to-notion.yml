@@ -1,6 +1,6 @@
 # Kidsnote → Notion mirror
 #
-# Runs on a 6h cron. Each run logs in to kidsnote with KIDSNOTE_USERNAME /
+# Runs hourly (09:15-21:15 KST). Each run logs in to kidsnote with KIDSNOTE_USERNAME 
 # KIDSNOTE_PASSWORD through the same JSON API the web login page uses, so
 # there is no cookie to refresh. KIDSNOTE_SESSION_COOKIE (a `sessionid`
 # copied from a browser, valid 14 days after login) is only a fallback for
@@ -107,7 +107,7 @@ on:
   # stopped at date X"). At 6h interval, each cycle has time to drain
   # before the next one fires.
   schedule:
-    - cron: "15 */6 * * *"
+    - cron: "15 0-12 * * *"
 
 permissions:
   contents: read
